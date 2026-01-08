@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroBook - Premium Flight Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-plane-departure"></i> AeroBook
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#login" id="login-btn">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover the World</h1>
+            <p>Premium flights to over 100 destinations worldwide.</p>
+            
+            <!-- Search Form -->
+            <div class="search-container">
+                <form id="flight-search-form" style="display: contents;">
+                    <div class="form-group">
+                        <label for="origin">From</label>
+                        <input type="text" id="origin" placeholder="City or Airport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">To</label>
+                        <input type="text" id="destination" placeholder="City or Airport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Departure</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers">
+                            <option value="1">1 Adult</option>
+                            <option value="2">2 Adults</option>
+                            <option value="3">3 Adults</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-primary">Search Flights</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Results Section (Hidden by default until search) -->
+    <section id="results-section" class="section container">
+        <div id="search-results" class="card-grid">
+            <!-- Results will be injected here -->
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations" class="section container">
+        <h2 class="section-title">Popular Destinations</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522083165195-3424ed129620?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="New York">
+                <div class="card-content">
+                    <h3 class="card-title">New York</h3>
+                    <p>From <span class="card-price">$450</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paris">
+                <div class="card-content">
+                    <h3 class="card-title">Paris</h3>
+                    <p>From <span class="card-price">$550</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1524850011238-e3d235c7d4c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+                <div class="card-content">
+                    <h3 class="card-title">Tokyo</h3>
+                    <p>From <span class="card-price">$850</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sydney">
+                <div class="card-content">
+                    <h3 class="card-title">Sydney</h3>
+                    <p>From <span class="card-price">$1200</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rome">
+                <div class="card-content">
+                    <h3 class="card-title">Rome</h3>
+                    <p>From <span class="card-price">$650</span></p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cairo">
+                <div class="card-content">
+                    <h3 class="card-title">Cairo</h3>
+                    <p>From <span class="card-price">$400</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1542296332-2e44a996aa0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About AeroBook">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title" style="text-align: left;">About AeroBook</h2>
+                <p>Welcome to AeroBook, your premier partner in sky-high adventures. Founded in 2023, we set out with a simple mission: to make premium air travel accessible, seamless, and enjoyable for everyone.</p>
+                <p>We partner with top-tier airlines to bring you the best routes at competitive prices. Whether you are traveling for business or leisure, our platform ensures a hassle-free booking experience from start to finish.</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Best Price Guarantee</li>
+                    <li><i class="fas fa-check-circle"></i> 24/7 Customer Support</li>
+                    <li><i class="fas fa-check-circle"></i> Secure Payment Systems</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Explore the World?</h2>
+            <p>Join thousands of happy travelers. Create an account today to manage your bookings and get exclusive deals.</p>
+            <a href="login.html" class="btn btn-light">Join AeroBook Now</a>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Complete Your Booking</h2>
+            <div id="booking-flight-details" style="margin-bottom: 20px; padding: 10px; background: #f9f9f9; border-radius: 5px;">
+                <!-- Flight details injected here -->
+            </div>
+            <form id="booking-form">
+                <input type="hidden" id="booking-flight-id">
+                <h3>Passenger Details</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="passenger-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Passport Number</label>
+                    <input type="text" id="passport-number" required>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Payment Details (Mock)</h3>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="**** **** **** ****" required>
+                </div>
+                <div class="form-row" style="display: flex; gap: 10px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Expiry</label>
+                        <input type="text" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 AeroBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

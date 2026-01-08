@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AeroBook</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AeroBook Admin</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section container" style="margin-top: 60px;">
+        <h1>Flight Management</h1>
+        
+        <div style="margin-bottom: 2rem; text-align: right;">
+            <button class="btn btn-primary" onclick="showAddFlightModal()">+ Add New Flight</button>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden;">
+            <thead style="background: var(--primary-color); color: white;">
+                <tr>
+                    <th style="padding: 15px; text-align: left;">Flight No</th>
+                    <th style="padding: 15px; text-align: left;">Origin</th>
+                    <th style="padding: 15px; text-align: left;">Destination</th>
+                    <th style="padding: 15px; text-align: left;">Date</th>
+                    <th style="padding: 15px; text-align: left;">Price</th>
+                    <th style="padding: 15px; text-align: left;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="flights-table-body">
+                <!-- Flights loaded here -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Add Flight Modal (Simple prompt for now or custom modal) -->
+    <!-- For simplicity in this iteration, we'll use a simple form in a hidden div that toggles -->
+    <div id="add-flight-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="card" style="width: 500px; padding: 2rem; background: white;">
+            <h2>Add New Flight</h2>
+            <form id="add-flight-form">
+                <div class="form-group">
+                    <label>Airline</label>
+                    <input type="text" name="airline" required>
+                </div>
+                <div class="form-group">
+                    <label>Flight Number</label>
+                    <input type="text" name="flightNumber" required>
+                </div>
+                <div class="form-group">
+                    <label>Origin</label>
+                    <input type="text" name="origin" required>
+                </div>
+                <div class="form-group">
+                    <label>Destination</label>
+                    <input type="text" name="destination" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" name="price" required>
+                </div>
+                <div style="margin-top: 1rem; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Flight</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user || !user.isAdmin) {
+            window.location.href = 'login.html';
+        }
+
+        function loadFlightsTable() {
+            const flights = getFlights();
+            const tbody = document.getElementById('flights-table-body');
+            tbody.innerHTML = '';
+            
+            flights.forEach(flight => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">${flight.flightNumber}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">${flight.origin}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">${flight.destination}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">${flight.date}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">$${flight.price}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid #eee;">
+                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem; color: red; border-color: red;" onclick="deleteFlight('${flight.id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function showAddFlightModal() {
+            document.getElementById('add-flight-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('add-flight-modal').style.display = 'none';
+        }
+
+        document.getElementById('add-flight-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const newFlight = {
+                id: 'FL' + Date.now(),
+                airline: formData.get('airline'),
+                flightNumber: formData.get('flightNumber'),
+                origin: formData.get('origin'),
+                destination: formData.get('destination'),
+                date: formData.get('date'),
+                price: formData.get('price'),
+                departureTime: '12:00', // Default for now
+                arrivalTime: '16:00', // Default for now
+                availableSeats: 100
+            };
+            
+            const flights = getFlights();
+            flights.push(newFlight);
+            saveFlights(flights);
+            
+            closeModal();
+            loadFlightsTable();
+            e.target.reset();
+        });
+
+        function deleteFlight(id) {
+            if(confirm('Are you sure you want to delete this flight?')) {
+                let flights = getFlights();
+                flights = flights.filter(f => f.id !== id);
+                saveFlights(flights);
+                loadFlightsTable();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        loadFlightsTable();
+    </script>
+</body>
+</html>

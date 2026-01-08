@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AeroBook</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AeroBook</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section container" style="margin-top: 60px; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="card" style="max-width: 400px; width: 100%; padding: 2rem;">
+            <!-- Login Form -->
+            <div id="login-container">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Welcome Back</h2>
+                <form id="login-form">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required style="width: 100%;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required style="width: 100%;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <p style="margin-top: 1rem; text-align: center;">
+                    Don't have an account? <a href="#" onclick="toggleAuth('signup')" style="color: var(--secondary-color);">Sign up</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-container" style="display: none;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">Create Account</h2>
+                <form id="signup-form">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required style="width: 100%;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required style="width: 100%;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required style="width: 100%;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                </form>
+                <p style="margin-top: 1rem; text-align: center;">
+                    Already have an account? <a href="#" onclick="toggleAuth('login')" style="color: var(--secondary-color);">Login</a>
+                </p>
+            </div>
+
+            <div id="auth-error" style="color: red; margin-top: 10px; text-align: center; display: none;"></div>
+        </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function toggleAuth(mode) {
+            const loginContainer = document.getElementById('login-container');
+            const signupContainer = document.getElementById('signup-container');
+            const errorDiv = document.getElementById('auth-error');
+            
+            errorDiv.style.display = 'none';
+            
+            if (mode === 'signup') {
+                loginContainer.style.display = 'none';
+                signupContainer.style.display = 'block';
+            } else {
+                loginContainer.style.display = 'block';
+                signupContainer.style.display = 'none';
+            }
+        }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('auth-error');
+            
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                if (user.isAdmin) {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'profile.html';
+                }
+            } else {
+                errorDiv.textContent = 'Invalid email or password';
+                errorDiv.style.display = 'block';
+            }
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const errorDiv = document.getElementById('auth-error');
+            
+            const users = getUsers();
+            
+            if (users.find(u => u.email === email)) {
+                errorDiv.textContent = 'Email already exists';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            const newUser = {
+                id: 'U' + Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                bookings: []
+            };
+
+            users.push(newUser);
+            saveUsers(users);
+            
+            // Auto login
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>

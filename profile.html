@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AeroBook</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">AeroBook</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="section container" style="margin-top: 60px;">
+        <h1 id="welcome-msg">Welcome</h1>
+        
+        <h2 style="margin-top: 2rem;">My Bookings</h2>
+        <div id="bookings-list" class="card-grid">
+            <!-- Bookings will be loaded here -->
+        </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Profile specific logic
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcome-msg').textContent = `Welcome, ${user.name}`;
+            loadBookings();
+        }
+
+        function loadBookings() {
+            const container = document.getElementById('bookings-list');
+            if (!user.bookings || user.bookings.length === 0) {
+                container.innerHTML = '<p>No bookings found.</p>';
+                return;
+            }
+
+            user.bookings.forEach(booking => {
+                // In a real app, we'd fetch flight details by ID. 
+                // Here we assume booking object has some details or we look them up.
+                // For simplicity, let's assume booking has flightId and we look it up.
+                const allFlights = getFlights();
+                const flight = allFlights.find(f => f.id === booking.flightId);
+                
+                if (flight) {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-content">
+                            <h3>Flight to ${flight.destination}</h3>
+                            <p>Date: ${flight.date}</p>
+                            <p>Status: <span style="color: green;">Confirmed</span></p>
+                            <p>Ticket: ${booking.ticketId}</p>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                }
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
